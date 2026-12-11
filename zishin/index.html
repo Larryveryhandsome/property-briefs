@@ -45,9 +45,13 @@ html,body{margin:0;height:100%;background:#0F1A2A;overflow:hidden;-webkit-tap-hi
 #stage .small{ font-size: 28px; line-height: 1.5; color: #555A62; }
 #stage .foot{ position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; border-top: 1px solid #CFC9BD; padding-top: 16px; }
 #stage .foot .small{ font-size: 24px; line-height: 1.2; }
-#stage .cover-meta{ position: absolute; left: 128px; bottom: 128px; width: 1664px; display: flex; justify-content: space-between; border-top: 1px solid #4E6A8C; padding-top: 28px; }
+#stage .cover-meta{ position: absolute; left: 128px; bottom: 112px; width: 1664px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #4E6A8C; padding-top: 24px; }
+#stage .who-label{ font-size: 28px; line-height: 1.4; color: #C9D3E0; letter-spacing: 0.12em; }
+#stage .who-line{ line-height: 1.2; }
+#stage .who-name{ font-family: 'Noto Serif TC', Georgia, serif; font-size: 76px; font-weight: 700; color: #F6F4EF; }
+#stage .who-role{ font-size: 40px; color: #C9D3E0; margin-left: 36px; }
 #stage .cover-meta .meta{ font-size: 36px; color: #C9D3E0; }
-#stage .cover-ill{ position: absolute; right: 112px; top: 190px; width: 660px; height: 583px; }
+#stage .cover-ill{ position: absolute; right: 112px; top: 160px; width: 660px; height: 583px; }
 #stage .whyrow{ display: grid; grid-template-columns: 520px 1fr; gap: 104px; flex: 1; }
 #stage .stack{ display: flex; flex-direction: column; justify-content: space-between; }
 #stage .point{ border-top: 2px solid #1B2430; padding-top: 28px; }
@@ -167,7 +171,10 @@ html,body{margin:0;height:100%;background:#0F1A2A;overflow:hidden;-webkit-tap-hi
 </svg>
 </div>
 <div class="cover-meta">
-<p class="meta">提案人　勞方代表 李自信</p>
+<div class="who">
+<p class="who-label">提案人</p>
+<p class="who-line"><span class="who-name">李自信</span><span class="who-role">勞方代表｜城東分公司 業務委員</span></p>
+</div>
 <p class="meta">討論事項</p>
 </div>
 
