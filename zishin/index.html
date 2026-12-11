@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>辦公室監視錄影管理辦法 勞方提案</title>
+<meta property="og:title" content="辦公室監視錄影管理辦法 勞方提案">
+<meta property="og:description" content="第七屆第十次勞資會議 勞方提案・案由一">
+<meta name="theme-color" content="#1F3A5F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0F1A2A;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section:not(.on){display:none!important}
+#stage ul,#stage ol{margin:0}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));font:600 15px 'Noto Sans TC',sans-serif;color:#C9D3E0;z-index:5}
+#bar button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:1px solid #4E6A8C;color:#F6F4EF;font-size:20px}
+#bar button:disabled{opacity:.3;cursor:default}
+#hint{display:none;font-weight:400;opacity:.8}@media (orientation:portrait) and (max-width:700px){#hint{display:inline}}
+#prog{position:fixed;left:0;top:0;height:3px;background:#F0B9A8;transition:width .3s;z-index:5}
+/* deck styles, scoped */
+#stage section{
+  padding: 120px 128px 160px;
+  background: #F6F4EF;
+  color: #1B2430;
+  font-family: 'Noto Sans TC', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+#stage section.alt{ background: #ECE8E0; }
+#stage section.dark{ background: #1F3A5F; color: #F6F4EF; padding: 120px 128px 128px; }
+#stage h1,#stage h2,#stage h3{ font-family: 'Noto Serif TC', Georgia, serif; font-weight: 700; margin: 0; }
+#stage p{ margin: 0; font-size: 36px; line-height: 1.55; color: #3F444C; }
+#stage .eyebrow{ font-family: 'Noto Sans TC', Arial, sans-serif; font-size: 28px; line-height: 1.5; font-weight: 700; letter-spacing: 0.12em; color: #A63D25; margin: 0 0 24px; }
+#stage .dark .eyebrow{ color: #F0B9A8; }
+#stage h1.title{ font-size: 136px; line-height: 1.15; color: #F6F4EF; }
+#stage h2{ font-size: 76px; line-height: 1.25; color: #1B2430; margin: 0 0 56px; }
+#stage .dark h2{ color: #F6F4EF; }
+#stage .lead{ font-size: 48px; line-height: 1.5; color: #C9D3E0; margin-top: 48px; }
+#stage .small{ font-size: 28px; line-height: 1.5; color: #555A62; }
+#stage .foot{ position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; border-top: 1px solid #CFC9BD; padding-top: 16px; }
+#stage .foot .small{ font-size: 24px; line-height: 1.2; }
+#stage .cover-meta{ position: absolute; left: 128px; bottom: 128px; width: 1664px; display: flex; justify-content: space-between; border-top: 1px solid #4E6A8C; padding-top: 28px; }
+#stage .cover-meta .meta{ font-size: 36px; color: #C9D3E0; }
+#stage .cover-ill{ position: absolute; right: 112px; top: 190px; width: 660px; height: 583px; }
+#stage .whyrow{ display: grid; grid-template-columns: 520px 1fr; gap: 104px; flex: 1; }
+#stage .stack{ display: flex; flex-direction: column; justify-content: space-between; }
+#stage .point{ border-top: 2px solid #1B2430; padding-top: 28px; }
+#stage .point h3{ font-size: 48px; line-height: 1.3; color: #1B2430; margin-bottom: 16px; }
+#stage table.law{ width: 1664px; border-collapse: collapse; }
+#stage .law th{ font-family: 'Noto Sans TC', Arial, sans-serif; font-size: 28px; font-weight: 700; text-align: left; color: #555A62; padding: 0 32px 16px 0; border-bottom: 2px solid #1B2430; }
+#stage .law td{ font-size: 32px; line-height: 1.45; color: #3F444C; padding: 28px 32px 28px 0; border-bottom: 1px solid #CFC9BD; vertical-align: top; }
+#stage .law td.lawname{ color: #1B2430; font-weight: 700; }
+#stage .two{ display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+#stage .col{ padding-right: 72px; }
+#stage .col.right{ padding-right: 0; padding-left: 72px; border-left: 1px solid #B9B2A4; }
+#stage .tag{ font-family: 'Noto Sans TC', Arial, sans-serif; font-size: 36px; line-height: 1.4; color: #A63D25; margin-bottom: 12px; }
+#stage .tag.neutral{ color: #1B2430; }
+#stage ul.plain{ list-style: none; margin: 0; padding: 0; }
+#stage ul.plain li{ font-size: 48px; line-height: 1.35; color: #1B2430; padding: 20px 0; border-bottom: 1px solid #CFC9BD; }
+#stage .col .small{ margin-top: 28px; }
+#stage .signrow{ display: grid; grid-template-columns: 820px 1fr; gap: 112px; }
+#stage .sign{ border: 4px solid #1B2430; background: #FBFAF6; padding: 44px 56px; }
+#stage .sign h3{ font-size: 140px; line-height: 1.1; color: #1B2430; margin-bottom: 28px; }
+#stage .sign p{ font-size: 36px; line-height: 1.7; color: #1B2430; }
+#stage .sign + .small{ margin-top: 12px; }
+#stage .facts .fact{ border-top: 1px solid #B9B2A4; padding: 22px 0; }
+#stage .fact .small{ margin-bottom: 6px; }
+#stage .fact p.v{ color: #1B2430; }
+#stage .rulerow{ display: grid; grid-template-columns: 700px 1fr; gap: 104px; }
+#stage .bignum{ font-family: 'Noto Serif TC', Georgia, serif; font-size: 160px; line-height: 1.05; font-weight: 700; color: #1F3A5F; white-space: nowrap; }
+#stage .bignum span{ font-size: 56px; }
+#stage .bigcap{ margin-top: 20px; }
+#stage .leftnote{ margin-top: 40px; border-top: 1px solid #B9B2A4; padding-top: 22px; }
+#stage .item{ border-top: 1px solid #B9B2A4; padding: 18px 0; }
+#stage .item h3{ font-family: 'Noto Sans TC', Arial, sans-serif; font-size: 36px; line-height: 1.4; color: #1B2430; }
+#stage .item .small{ margin-top: 4px; }
+#stage .three{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; flex: 1; }
+#stage .icon{ width: 200px; height: 200px; margin-bottom: 36px; }
+#stage .three .point h3{ margin-bottom: 12px; }
+#stage .tl{ width: 1664px; height: 64px; margin-bottom: 20px; }
+#stage .steps{ display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+#stage .step h3{ font-size: 56px; line-height: 1.3; color: #F6F4EF; margin-bottom: 12px; }
+#stage .step p{ font-size: 40px; color: #C9D3E0; }
+#stage .ask{ margin-top: auto; font-size: 160px; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+#stage .rise{ animation: rise 0.6s ease-out both; }
+#stage .d1{ animation-delay: 0.15s; }
+#stage .d2{ animation-delay: 0.3s; }
+#stage .d3{ animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">第七屆第十次勞資會議｜勞方提案・案由一</p>
+<h1 class="title rise">辦公室監視錄影<br>系統管理辦法</h1>
+<p class="lead rise d1">兼顧職場安全防護與員工隱私，提請討論</p>
+<div class="cover-ill">
+<svg viewBox="0 0 680 600" width="660" height="583" aria-label="線條插圖：牆上的監視器只照向門口的公共區域，門旁貼著錄影中告示；火柴人坐在個人座位打字，不在拍攝範圍內">
+<g fill="none" stroke="#C9D3E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<line x1="10" y1="540" x2="670" y2="540" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.2;1" dur="1s" fill="freeze"/></line>
+<rect x="50" y="250" width="140" height="290" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.308;1" dur="1.3s" fill="freeze"/></rect>
+<circle cx="170" cy="400" r="5" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.857;1" dur="1.4s" fill="freeze"/></circle>
+<line x1="380" y1="150" x2="380" y2="540" stroke="#4E6A8C" stroke-dasharray="6 12"><animate attributeName="y2" values="150;150;540" keyTimes="0;0.429;1" dur="1.4s" fill="freeze"/></line>
+<line x1="420" y1="440" x2="660" y2="440" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.533;1" dur="1.5s" fill="freeze"/></line>
+<line x1="440" y1="440" x2="440" y2="540" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.667;1" dur="1.5s" fill="freeze"/></line>
+<line x1="640" y1="440" x2="640" y2="540" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.667;1" dur="1.5s" fill="freeze"/></line>
+<polyline points="455,472 448,398" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.625;1" dur="1.6s" fill="freeze"/></polyline>
+<line x1="455" y1="472" x2="515" y2="472" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.625;1" dur="1.6s" fill="freeze"/></line>
+<line x1="485" y1="472" x2="485" y2="540" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.625;1" dur="1.6s" fill="freeze"/></line>
+</g>
+<g fill="none" stroke="#F6F4EF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<line x1="575" y1="440" x2="640" y2="440" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.765;1" dur="1.7s" fill="freeze"/></line>
+<line x1="600" y1="440" x2="622" y2="388" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.765;1" dur="1.7s" fill="freeze"/></line>
+<circle cx="508" cy="336" r="22" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.722;1" dur="1.8s" fill="freeze"/></circle>
+<line x1="503" y1="358" x2="497" y2="466" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.789;1" dur="1.9s" fill="freeze"/></line>
+<polyline points="497,466 548,468 551,538" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.81;1" dur="2.1s" fill="freeze"/></polyline>
+<g>
+<polyline points="502,384 538,414 578,432" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.818;1" dur="2.2s" fill="freeze"/></polyline>
+<animateTransform attributeName="transform" type="rotate" values="0 502 384;-5 502 384;0 502 384" dur="0.7s" begin="2.4s" repeatCount="16"/>
+</g>
+</g>
+<g fill="none" stroke="#F0B9A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="225" y="384" width="112" height="56" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.8;1" dur="2.5s" fill="freeze"/></rect>
+<path d="M588 262 v-14 a14 14 0 0 1 28 0 v14" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.808;1" dur="2.6s" fill="freeze"/></path>
+<rect x="580" y="262" width="44" height="34" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.808;1" dur="2.6s" fill="freeze"/></rect>
+<line x1="602" y1="274" x2="602" y2="284" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.88;1" dur="2.6s" fill="freeze"/></line>
+</g>
+<text x="281" y="421" text-anchor="middle" font-size="24" font-weight="700" fill="#F6F4EF" font-family="'Noto Sans TC', Arial, sans-serif">錄影中<animate attributeName="opacity" values="0;0;1" keyTimes="0;0.88;1" dur="2.6s" fill="freeze"/></text>
+<g fill="none" stroke="#C9D3E0" stroke-width="3" stroke-linecap="round">
+<line x1="280" y1="40" x2="320" y2="40" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.692;1" dur="1.3s" fill="freeze"/></line>
+<line x1="300" y1="40" x2="300" y2="82" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.692;1" dur="1.3s" fill="freeze"/></line>
+</g>
+<g>
+<g>
+<polygon points="237,125 22,300 210,462" fill="#F0B9A8" fill-opacity="0.14" stroke="#F0B9A8" stroke-width="2" stroke-dasharray="8 10" stroke-linejoin="round">
+<animate attributeName="fill-opacity" values="0.14;0.3;0.14" dur="3s" begin="2.4s" repeatCount="5"/>
+<animate attributeName="stroke-dashoffset" values="0;-36" dur="1.2s" begin="2.4s" repeatCount="12"/>
+</polygon>
+<line x1="237" y1="125" x2="116" y2="381" stroke="#F0B9A8" stroke-width="2" stroke-linecap="round" opacity="0.85">
+<animate attributeName="x2" values="22;210;22" dur="3s" begin="2.4s" repeatCount="5"/>
+<animate attributeName="y2" values="300;462;300" dur="3s" begin="2.4s" repeatCount="5"/>
+</line>
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;0.8;1" dur="2s" fill="freeze"/>
+</g>
+<g transform="rotate(-25 300 95)" fill="none" stroke="#F6F4EF" stroke-width="3" stroke-linejoin="round">
+<rect x="230" y="78" width="80" height="34" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.6875;1" dur="1.6s" fill="freeze"/></rect>
+<rect x="216" y="84" width="14" height="22" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.6875;1" dur="1.6s" fill="freeze"/></rect>
+</g>
+<circle cx="318" cy="118" r="6" fill="#F0B9A8">
+<animate attributeName="opacity" values="1;0.2;1" dur="1.6s" begin="2.4s" repeatCount="10"/>
+</circle>
+<animateTransform attributeName="transform" type="rotate" values="0 300 82;-6 300 82;0 300 82;5 300 82;0 300 82" dur="6s" begin="2.4s" repeatCount="3"/>
+</g>
+<g font-size="24" fill="#C9D3E0" font-family="'Noto Sans TC', Arial, sans-serif" text-anchor="middle">
+<text x="120" y="584">公共區域・錄影</text>
+<text x="540" y="584">個人座位・不拍不錄</text>
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;0.82;1" dur="2.8s" fill="freeze"/>
+</g>
+</svg>
+</div>
+<div class="cover-meta">
+<p class="meta">提案人　勞方代表 李自信</p>
+<p class="meta">討論事項</p>
+</div>
+
+</section>
+<section id="why" data-transition="fade">
+<p class="eyebrow">說明</p>
+<h2>鏡頭拍到的影像，就是個人資料</h2>
+<div class="whyrow">
+<div>
+<svg viewBox="0 0 520 560" width="520" height="560" aria-label="線條插圖：監視畫面的取景框對準一個人的臉，標示可識別個人即為個人資料">
+<g fill="none" stroke="#A63D25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 120 V60 H100" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.25;1" dur="0.8s" fill="freeze"/></path>
+<path d="M420 60 H480 V120" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.33;1" dur="0.9s" fill="freeze"/></path>
+<path d="M40 400 V460 H100" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.4;1" dur="1s" fill="freeze"/></path>
+<path d="M420 460 H480 V400" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.45;1" dur="1.1s" fill="freeze"/></path>
+</g>
+<g fill="none" stroke="#1B2430" stroke-width="4" stroke-linecap="round">
+<circle cx="260" cy="210" r="64" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.5;1" dur="1.2s" fill="freeze"/></circle>
+<path d="M140 420 C150 330 200 300 260 300 C320 300 370 330 380 420" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.6;1" dur="1.5s" fill="freeze"/></path>
+</g>
+<rect x="176" y="126" width="168" height="168" fill="none" stroke="#A63D25" stroke-width="3" stroke-dasharray="10 8">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur="1.7s" fill="freeze"/>
+<animate attributeName="stroke-dashoffset" values="0;-36" dur="1s" begin="1.8s" repeatCount="10"/>
+</rect>
+<line x1="60" y1="440" x2="460" y2="440" stroke="#A63D25" stroke-width="2" opacity="0.5">
+<animate attributeName="y1" values="440;80;440" dur="3s" begin="1.8s" repeatCount="4"/>
+<animate attributeName="y2" values="440;80;440" dur="3s" begin="1.8s" repeatCount="4"/>
+</line>
+<circle cx="56" cy="26" r="9" fill="#A63D25"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" begin="1.8s" repeatCount="8"/></circle>
+<text x="76" y="36" font-size="28" font-weight="700" fill="#1B2430" font-family="'Noto Sans TC', Arial, sans-serif">REC</text>
+<text x="260" y="530" text-anchor="middle" font-size="32" font-weight="700" fill="#1B2430" font-family="'Noto Sans TC', Arial, sans-serif">可識別個人＝個人資料<animate attributeName="opacity" values="0;0;1" keyTimes="0;0.8;1" dur="2s" fill="freeze"/></text>
+</svg>
+</div>
+<div class="stack">
+<div class="point rise">
+<h3>（一）必要且符合比例</h3>
+<p>設置錄影應基於職場安全與財產保全之必要，符合比例原則，並明確告知勞工蒐集目的、錄影區域與管理方式。</p>
+</div>
+<div class="point rise d1">
+<h3>（二）納入制度管理</h3>
+<p>明訂影像保存期限、權限控管及調閱申請程序，讓勞資雙方有規範可循，避免影像遭不當使用。</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="small">勞方提案｜辦公室監視錄影系統管理辦法</p><p class="small">02</p></div>
+
+</section>
+<section id="law" data-transition="fade">
+<p class="eyebrow">法令依據</p>
+<h2>每一項做法，都有法源可循</h2>
+<table class="law rise">
+<tr><th style="width:380px">法令</th><th style="width:700px">規定重點</th><th>本案對應</th></tr>
+<tr><td class="lawname">個資法 第5條</td><td>不得逾越特定目的之必要範圍</td><td>限必要區域、不拍座位、不錄音</td></tr>
+<tr><td class="lawname">個資法 第8條</td><td>蒐集時應明確告知目的、類別與利用方式</td><td>錄影區域張貼告示</td></tr>
+<tr><td class="lawname">個資法 第11條</td><td>目的消失或期限屆滿，應刪除或停止利用</td><td>明訂保存期限，期滿刪除</td></tr>
+<tr><td class="lawname">勞資會議實施辦法<br>第13條</td><td>協調勞資關係、促進勞資合作屬討論事項</td><td>本案列為討論事項</td></tr>
+</table>
+<div class="foot"><p class="small">勞方提案｜辦公室監視錄影系統管理辦法</p><p class="small">03</p></div>
+
+</section>
+<section id="area" class="alt" data-transition="fade">
+<p class="eyebrow">建議一｜劃定涵蓋區域</p>
+<h2>只拍公共區域，不拍個人座位</h2>
+<div class="two">
+<div class="col rise">
+<h3 class="tag">設置錄影</h3>
+<ul class="plain">
+<li>大門出入口</li>
+<li>公共走道</li>
+<li>客戶接待櫃檯</li>
+<li>庫房</li>
+</ul>
+</div>
+<div class="col right rise d1">
+<h3 class="tag neutral">不設置</h3>
+<ul class="plain">
+<li>個人辦公座位特寫</li>
+<li>錄音功能（全面關閉）</li>
+</ul>
+<p class="small">監視鏡頭原則上僅設置於必要區域。</p>
+</div>
+</div>
+<div class="foot"><p class="small">勞方提案｜辦公室監視錄影系統管理辦法</p><p class="small">04</p></div>
+
+</section>
+<section id="sign" data-transition="fade">
+<p class="eyebrow">建議二｜明顯告知標示</p>
+<h2>走進錄影區之前，先看到告示</h2>
+<div class="signrow">
+<div class="rise">
+<div class="sign">
+<h3>錄影中</h3>
+<p>管理單位：＿＿＿＿＿＿</p>
+<p>聯絡方式：＿＿＿＿＿＿</p>
+<p>蒐集目的：職場安全與財產保全</p>
+</div>
+<p class="small">告示示意</p>
+</div>
+<div class="facts rise d1">
+<div class="fact"><p class="small">張貼位置</p><p class="v">各錄影區域出入口明顯處</p></div>
+<div class="fact"><p class="small">必須載明</p><p class="v">管理單位、聯絡方式、蒐集目的</p></div>
+<div class="fact"><p class="small">法源</p><p class="v">個資法第8條：蒐集時應明確告知</p></div>
+</div>
+</div>
+<div class="foot"><p class="small">勞方提案｜辦公室監視錄影系統管理辦法</p><p class="small">05</p></div>
+
+</section>
+<section id="rules" class="alt" data-transition="fade">
+<p class="eyebrow">建議三｜制定管理規範</p>
+<h2>管理辦法草案，至少寫清楚五件事</h2>
+<div class="rulerow">
+<div class="rise">
+<p class="bignum">30–60<span> 日</span></p>
+<p class="small bigcap">影像保存期限（建議）<br>期滿原則上自動覆寫或刪除</p>
+<p class="small leftnote">由管理部會同資安相關部門擬定草案，於第七屆第十二次勞資會議提出說明。</p>
+</div>
+<div class="rise d1">
+<div class="item"><h3>專責管理人員</h3><p class="small">指定專人負責系統維護及影像保管</p></div>
+<div class="item"><h3>權限控管</h3><p class="small">限定可檢視、調閱人員，並留存存取紀錄</p></div>
+<div class="item"><h3>調閱申請流程</h3><p class="small">書面申請並敘明事由，經核准後始得調閱</p></div>
+<div class="item"><h3>公告周知</h3><p class="small">辦法訂定後公告全體同仁</p></div>
+</div>
+</div>
+<div class="foot"><p class="small">勞方提案｜辦公室監視錄影系統管理辦法</p><p class="small">06</p></div>
+
+</section>
+<section id="benefit" data-transition="fade">
+<p class="eyebrow">預期效益</p>
+<h2>一套辦法，同時照顧三件事</h2>
+<div class="three">
+<div>
+<svg class="icon" viewBox="0 0 160 160" width="200" height="200" aria-label="線條圖示：盾牌加勾，代表職場安全">
+<path d="M80 14 L136 34 V78 C136 112 110 136 80 148 C50 136 24 112 24 78 V34 Z" fill="none" stroke="#1B2430" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.25;1" dur="1.2s" fill="freeze"/></path>
+<path d="M54 80 L74 100 L108 62" fill="none" stroke="#A63D25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.75;1" dur="1.6s" fill="freeze"/></path>
+</svg>
+<div class="point rise">
+<h3>職場安全</h3>
+<p>出入口、庫房等重點區域持續錄影，維持財產保全。</p>
+</div>
+</div>
+<div>
+<svg class="icon" viewBox="0 0 160 160" width="200" height="200" aria-label="線條圖示：被斜線劃掉的眼睛，代表不被監看">
+<path d="M20 80 C44 44 116 44 140 80 C116 116 44 116 20 80 Z" fill="none" stroke="#1B2430" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.33;1" dur="1.5s" fill="freeze"/></path>
+<circle cx="80" cy="80" r="16" fill="none" stroke="#1B2430" stroke-width="4" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.6;1" dur="1.6s" fill="freeze"/></circle>
+<path d="M32 136 L128 24" fill="none" stroke="#A63D25" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.8;1" dur="2s" fill="freeze"/></path>
+</svg>
+<div class="point rise d1">
+<h3>員工隱私</h3>
+<p>不拍座位特寫、不錄音，降低同仁被監看的疑慮。</p>
+</div>
+</div>
+<div>
+<svg class="icon" viewBox="0 0 160 160" width="200" height="200" aria-label="線條圖示：文件與放大鏡，代表調閱有程序">
+<g fill="none" stroke="#1B2430" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="30" y="16" width="84" height="112" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.4;1" dur="1.6s" fill="freeze"/></rect>
+<line x1="48" y1="46" x2="96" y2="46" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.8;1" dur="1.9s" fill="freeze"/></line>
+<line x1="48" y1="66" x2="96" y2="66" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.82;1" dur="2s" fill="freeze"/></line>
+<line x1="48" y1="86" x2="76" y2="86" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.84;1" dur="2.1s" fill="freeze"/></line>
+</g>
+<g fill="none" stroke="#A63D25" stroke-width="5" stroke-linecap="round">
+<circle cx="108" cy="108" r="24" fill="#F6F4EF" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.8;1" dur="2.2s" fill="freeze"/></circle>
+<line x1="126" y1="126" x2="146" y2="146" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.9;1" dur="2.4s" fill="freeze"/></line>
+</g>
+</svg>
+<div class="point rise d2">
+<h3>爭議處理</h3>
+<p>調閱有程序可循，發生事件時，影像的取得與使用更具公信力。</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="small">勞方提案｜辦公室監視錄影系統管理辦法</p><p class="small">07</p></div>
+
+</section>
+<section id="close" class="dark">
+<p class="eyebrow">時程</p>
+<h2>第十二次會議，提出管理辦法草案</h2>
+<svg class="tl" viewBox="0 0 1664 64" width="1664" height="64" aria-label="時間軸：從第七屆第十次會議延伸到第十二次會議">
+<line x1="14" y1="32" x2="1640" y2="32" stroke="#8FA3BD" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.15;1" dur="1.3s" fill="freeze"/></line>
+<path d="M1620 16 L1646 32 L1620 48" fill="none" stroke="#8FA3BD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.8;1" dur="1.5s" fill="freeze"/></path>
+<circle cx="14" cy="32" r="12" fill="#F0B9A8"/>
+<circle cx="864" cy="32" r="12" fill="#F6F4EF"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.7;1" dur="1.2s" fill="freeze"/></circle>
+<circle cx="864" cy="32" r="7" fill="#F0B9A8"><animate attributeName="cx" values="14;864" dur="1.6s" begin="1.5s" repeatCount="3"/></circle>
+</svg>
+<div class="steps">
+<div class="step rise">
+<h3>第七屆第十次</h3>
+<p>本案提出討論</p>
+</div>
+<div class="step rise d1">
+<h3>第七屆第十二次</h3>
+<p>管理部提出管理辦法草案說明</p>
+</div>
+</div>
+<h1 class="title ask rise d2">提請討論。</h1>
+
+</section>
+</div>
+<div id="bar"><button id="prev" aria-label="上一頁">‹</button><span id="count"></span><span id="hint">・橫放手機看更大</span><button id="next" aria-label="下一頁">›</button></div>
+<script>
+(function(){
+var stage=document.getElementById('stage'),S=[].slice.call(stage.children),i=0;
+var bar=document.getElementById('bar'),prog=document.getElementById('prog'),count=document.getElementById('count');
+function fit(){var bh=bar.offsetHeight,w=innerWidth,h=innerHeight-bh,k=Math.min(w/1920,h/1080);
+stage.style.transform='translate('+(-960*k)+'px,'+(-540*k-bh/2)+'px) scale('+k+')';}
+function show(n){n=Math.max(0,Math.min(S.length-1,n));var old=S[i];old.classList.remove('on');
+var fresh=S[n].cloneNode(true);stage.replaceChild(fresh,S[n]);S[n]=fresh;fresh.classList.add('on');i=n;
+fresh.querySelectorAll('svg').forEach(function(s){try{s.setCurrentTime(0);s.unpauseAnimations();}catch(e){}});
+count.textContent=(i+1)+' / '+S.length;prog.style.width=((i+1)/S.length*100)+'%';
+document.getElementById('prev').disabled=i==0;document.getElementById('next').disabled=i==S.length-1;
+history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=function(){show(i-1)};
+document.getElementById('next').onclick=function(){show(i+1)};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();show(i-1)}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx<0?i+1:i-1);x0=null});
+stage.addEventListener('click',function(e){show(e.clientX>innerWidth/2?i+1:i-1)});
+addEventListener('resize',fit);fit();
+var h=parseInt(location.hash.slice(1),10);show(h>0?h-1:0);
+})();
+</script>
+</body>
+</html>
